@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { ALL_KINDS, GAP, INSERT, ORDER, SINGLE } from '../test/fixtures'
 import { PYODIDE_LOAD_MS, getPyodidePair } from '../test/pyodide'
 import { ITEMS } from './bank'
-import { verifyItem } from './verify'
+import { findEquivalentOrders, verifyItem } from './verify'
 
 let pys: [PyodideAPI, PyodideAPI]
 beforeAll(async () => {
@@ -46,6 +46,20 @@ describe('verifyItem', () => {
   it('checks that alternative orders print the same', () => {
     const order = { ...ORDER, altOrders: [[0, 1, 3, 2]] }
     expect(verifyItem(order, pys).join()).toContain('alternative order 0,1,3,2 prints')
+  })
+
+  it('catches equivalent orders that altOrders leaves out', () => {
+    expect(verifyItem({ ...ORDER, altOrders: undefined }, pys)).toEqual([
+      '1.4.1-01: order 1,0,2,3 behaves like the key but is not in altOrders',
+    ])
+  })
+
+  it('finds equivalent orders, stopping endless loops and ignoring lucky random picks', () => {
+    // Swapping the two loop lines never ends: n is reset to 0 after each step down.
+    const loop = { ...ORDER, lines: ['n = 5', 'while n > 0:', '    n = 0', '    n -= 1', 'print(n)'], altOrders: undefined }
+    expect(findEquivalentOrders(loop, pys[0])).toEqual([[0, 1, 2, 3, 4]])
+    const pick = { ...ORDER, lines: ['import random', 'random.seed(5)', 'print(random.choice("ab"))'], altOrders: undefined }
+    expect(findEquivalentOrders(pick, pys[0])).toEqual([[0, 1, 2]])
   })
 })
 

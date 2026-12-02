@@ -2,6 +2,7 @@
 // raises must be what Pyodide actually does. Used by the content tests.
 import type { PyodideAPI } from 'pyodide'
 import { runPython } from '../python/runtime'
+import orders from './orders.py?raw'
 import { BLANK_RE, INSERT_MARKER, type Item, completeProgram } from './schema'
 
 type Outcome = { stdout: string; error: string | null }
@@ -9,6 +10,20 @@ type Outcome = { stdout: string; error: string | null }
 const execute = (py: PyodideAPI, code: string, files?: Record<string, string>): Outcome => {
   const r = runPython(py, { code, files })
   return { stdout: r.stdout, error: r.error?.type ?? null }
+}
+
+const equivalentOrders = new WeakMap<PyodideAPI, (lines: string, files: string) => string>()
+
+/** Every order of an ordering item's lines (index lists) that behaves exactly like the key. */
+export function findEquivalentOrders(item: Item & { kind: 'order' }, py: PyodideAPI): number[][] {
+  let find = equivalentOrders.get(py)
+  if (!find) {
+    const ns = py.globals.get('dict')()
+    py.runPython(orders, { globals: ns })
+    find = ns.get('pcep_equivalent_orders') as (lines: string, files: string) => string
+    equivalentOrders.set(py, find)
+  }
+  return JSON.parse(find(JSON.stringify(item.lines), JSON.stringify(item.files ?? {}))) as number[][]
 }
 
 const same = (a: Outcome, b: Outcome) => a.stdout === b.stdout && a.error === b.error
@@ -64,6 +79,10 @@ export function verifyItem(item: Item, pys: [PyodideAPI, PyodideAPI]): string[] 
     for (const order of item.altOrders ?? []) {
       const alt = execute(pys[0], order.map((i) => item.lines[i]).join('\n'), item.files)
       if (!same(alt, a)) problems.push(`alternative order ${order} prints ${show(alt)}, not ${show(a)}`)
+    }
+    const accepted = new Set([item.lines.map((_, i) => i), ...(item.altOrders ?? [])].map((o) => o.join(',')))
+    for (const order of findEquivalentOrders(item, pys[0])) {
+      if (!accepted.has(order.join(','))) problems.push(`order ${order} behaves like the key but is not in altOrders`)
     }
   }
   return problems.map((p) => `${item.id}: ${p}`)

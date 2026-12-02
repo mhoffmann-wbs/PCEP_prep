@@ -265,8 +265,9 @@
       "menu[0] = \"stew\"",
       "print(starters, menu[-1])"
     ],
+    "altOrders": [[0, 1, 3, 2]],
     "output": "['soup', 'salad'] cake\n",
-    "rationale": "The list must exist before it is sliced, and the slice must be taken before menu[0] is changed, so starters still holds \"soup\".",
+    "rationale": "The list must exist before it is sliced, and the slice must be taken before menu[0] is changed, so starters still holds \"soup\". Changing menu[0] after the print() also works, because the values are already printed by then.",
     "explanation": "A slice makes a new list from the items at that moment. If menu[0] were changed first, starters would hold \"stew\". After the slice, changing menu does not affect starters. menu[-1] is the last item, \"cake\"."
   },
   {

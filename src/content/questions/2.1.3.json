@@ -350,10 +350,10 @@
       "    print(\"Watch for ice\")",
       "print(\"Have a good trip\")"
     ],
-    "altOrders": [[0, 3, 4, 1, 2, 5]],
+    "altOrders": [[0, 3, 4, 1, 2, 5], [0, 1, 2, 5, 3, 4]],
     "output": "Wear a coat\nHave a good trip\n",
-    "rationale": "`temp` is assigned first, each `if` is followed by its own block, and the unindented `print()` closes the program.",
-    "explanation": "The variable must exist before the conditions use it. Each `if` line comes directly before its own indented block, and the last `print()` is not indented, so it runs whatever the conditions say. With `temp = 4`, only the first condition is true. The two `if` statements are independent, so they may swap places."
+    "rationale": "`temp` is assigned first, each `if` is followed by its own block, and the unindented `print()` comes after the coat check. The ice check prints nothing when `temp` is 4, so it may come before or after the others.",
+    "explanation": "The variable must exist before the conditions use it. Each `if` line comes directly before its own indented block, and the last `print()` is not indented, so it runs whatever the conditions say. With `temp = 4`, only the first condition is true. The two `if` statements are independent, so they may swap places, and since the ice check prints nothing here, it may even come after the last `print()`."
   },
   {
     "id": "2.1.3-12",

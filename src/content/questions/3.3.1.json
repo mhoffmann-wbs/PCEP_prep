@@ -295,10 +295,17 @@
         3,
         2,
         4
+      ],
+      [
+        0,
+        2,
+        4,
+        1,
+        3
       ]
     ],
     "output": "['fig'] False\n",
-    "rationale": "The set must exist first, \"plum\" must be added before remove() takes it out, and the print() comes last. Adding \"fig\" can happen at any point after the set is created.",
+    "rationale": "The set must exist first, \"fig\" must be added before the print(), and \"plum\" must be added before remove() takes it out. Adding and then removing \"plum\" leaves the set as it was, so that pair may come before the print() or after it.",
     "explanation": "basket = set() makes an empty set. remove(\"plum\") only works once \"plum\" is in the set; called earlier it would raise KeyError. After the removal only \"fig\" is left, and \"plum\" in basket is False."
   },
   {

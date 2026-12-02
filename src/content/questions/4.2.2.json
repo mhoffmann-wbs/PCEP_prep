@@ -281,8 +281,9 @@
       "    print(\"Try again\")",
       "print(\"Bye\")"
     ],
+    "altOrders": [[0, 4, 3, 1, 2, 5], [0, 4, 3, 2, 1, 5]],
     "output": "Try again\nBye\n",
-    "rationale": "The risky line goes in the `try` block before the line that uses its result, the reaction goes under `except`, and `Bye` comes after the whole `try` statement.",
+    "rationale": "The risky line goes in the `try` block before the line that uses its result, the reaction goes under `except`, and `Bye` comes after the whole `try` statement. Swapping the two blocks prints the same, because nothing in the `try` block fails and the `except` block never runs, but then the bad input is not handled any more.",
     "explanation": "`int(\"five\")` raises `ValueError`, so the rest of the `try` block, `print(\"Rating:\", rating)`, is skipped. Python runs the matching `except` block, which prints `Try again`, and then continues after the `try` statement with `print(\"Bye\")`."
   },
   {
