@@ -409,7 +409,7 @@ describe('flashcards', () => {
     await user.upload(screen.getByLabelText('Upload a deck file'), new File([file], 'loops.json', { type: 'application/json' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Added 0 cards (1 you already had were skipped).')
     await user.upload(screen.getByLabelText('Upload a deck file'), new File(['{"app":"x"}'], 'bad.json', { type: 'application/json' }))
-    expect(await screen.findByRole('status')).toHaveTextContent("isn't a PCEP101 flashcard file")
+    expect(await screen.findByRole('status')).toHaveTextContent("isn't a PCEP Prep flashcard file")
   })
 
   it('links a lesson to its flashcards', async () => {

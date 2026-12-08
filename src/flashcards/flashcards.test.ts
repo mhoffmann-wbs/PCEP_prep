@@ -74,7 +74,7 @@ describe('decks', () => {
 })
 
 describe('sharing', () => {
-  const fileWith = (decks: unknown) => JSON.stringify({ app: 'pcep101', kind: 'flashcards', format: 1, decks })
+  const fileWith = (decks: unknown) => JSON.stringify({ app: 'pcepprep', kind: 'flashcards', format: 1, decks })
 
   it('exports a deck and imports it back, merging by name and skipping cards it already has', () => {
     const deck = createDeck('Loops', 1)
@@ -97,17 +97,22 @@ describe('sharing', () => {
     expect(importDeckFile(fileWith([{ name: 'Twice', cards: [card, card] }]))).toEqual({ added: 1, skipped: 1, newDecks: ['Twice'] })
   })
 
+  it('accepts deck files made under the old PCEP101 name', () => {
+    const file = JSON.stringify({ app: 'pcep101', kind: 'flashcards', format: 1, decks: [{ name: 'Old', cards: [{ front: 'Q', back: 'A' }] }] })
+    expect(importDeckFile(file)).toEqual({ added: 1, skipped: 0, newDecks: ['Old'] })
+  })
+
   it('rejects files that are not deck files, without adding anything', () => {
     expect(() => parseDeckFile('nope')).toThrow("isn't valid JSON")
-    expect(() => parseDeckFile('{"app":"pcep101","kind":"progress"}')).toThrow("isn't a PCEP101 flashcard file")
-    expect(() => parseDeckFile(JSON.stringify({ app: 'pcep101', kind: 'flashcards', format: 2, decks: [] }))).toThrow('newer version')
+    expect(() => parseDeckFile('{"app":"pcepprep","kind":"progress"}')).toThrow("isn't a PCEP Prep flashcard file")
+    expect(() => parseDeckFile(JSON.stringify({ app: 'pcepprep', kind: 'flashcards', format: 2, decks: [] }))).toThrow('newer version')
     expect(() => importDeckFile(fileWith([{ name: 'Bad', cards: [{ front: ' ', back: 'A' }] }]))).toThrow('damaged')
     expect(() => importDeckFile(fileWith([{ name: 'Long', cards: [{ front: 'x'.repeat(1001), back: 'A' }] }]))).toThrow('too long')
     expect(getProgress().decks).toEqual([])
   })
 
   it('names download files after the deck', () => {
-    expect(deckFileName('Loops & Lists!')).toBe('pcep101-flashcards-loops-lists.json')
-    expect(deckFileName('***')).toBe('pcep101-flashcards-deck.json')
+    expect(deckFileName('Loops & Lists!')).toBe('pcepprep-flashcards-loops-lists.json')
+    expect(deckFileName('***')).toBe('pcepprep-flashcards-deck.json')
   })
 })

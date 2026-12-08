@@ -42,30 +42,43 @@ describe('progress store', () => {
   })
 
   it('discards unreadable or other-version data', () => {
-    localStorage.setItem('pcep101:progress', '{not json')
+    localStorage.setItem('pcepprep:progress', '{not json')
     reloadProgress()
     expect(getProgress().items).toEqual({})
-    localStorage.setItem('pcep101:progress', JSON.stringify({ version: 99, items: { a: 1 } }))
+    localStorage.setItem('pcepprep:progress', JSON.stringify({ version: 99, items: { a: 1 } }))
     reloadProgress()
     expect(getProgress().items).toEqual({})
   })
 
+  it('picks up progress saved under the old PCEP101 name, and its exports', () => {
+    const old = { ...JSON.parse(exportProgress()).progress, lessonsRead: ['1.1.1'] }
+    localStorage.clear()
+    localStorage.setItem('pcep101:progress', JSON.stringify(old))
+    reloadProgress()
+    expect(getProgress().lessonsRead).toEqual(['1.1.1'])
+    recordAnswer('3.1.1-01', true)
+    expect(JSON.parse(localStorage.getItem('pcepprep:progress')!).lessonsRead).toEqual(['1.1.1'])
+    resetProgress()
+    importProgress(JSON.stringify({ app: 'pcep101', progress: old }))
+    expect(getProgress().lessonsRead).toEqual(['1.1.1'])
+  })
+
   it('migrates version 1 data, which had no exercises', () => {
     const v1 = { version: 1, track: '30-02', extrasInPractice: true, extrasInMock: true, items: {}, mockResults: [], lessonsRead: ['2.2.3'], playgroundCode: null }
-    localStorage.setItem('pcep101:progress', JSON.stringify(v1))
+    localStorage.setItem('pcepprep:progress', JSON.stringify(v1))
     reloadProgress()
     expect(getProgress()).toMatchObject({ version: 3, track: '30-02', lessonsRead: ['2.2.3'], exercises: {}, cards: {}, decks: [], myCards: [] })
-    importProgress(JSON.stringify({ app: 'pcep101', progress: v1 }))
+    importProgress(JSON.stringify({ app: 'pcepprep', progress: v1 }))
     expect(getProgress()).toMatchObject({ version: 3, exercises: {}, cards: {} })
   })
 
   it('migrates version 2 data, which had no flashcards', () => {
     const v2 = { ...JSON.parse(exportProgress()).progress, version: 2, lessonsRead: ['1.1.1'] }
     for (const key of ['cards', 'decks', 'myCards']) delete v2[key]
-    localStorage.setItem('pcep101:progress', JSON.stringify(v2))
+    localStorage.setItem('pcepprep:progress', JSON.stringify(v2))
     reloadProgress()
     expect(getProgress()).toMatchObject({ version: 3, lessonsRead: ['1.1.1'], cards: {}, decks: [], myCards: [] })
-    importProgress(JSON.stringify({ app: 'pcep101', progress: v2 }))
+    importProgress(JSON.stringify({ app: 'pcepprep', progress: v2 }))
     expect(getProgress()).toMatchObject({ version: 3, myCards: [] })
   })
 
@@ -116,9 +129,9 @@ describe('progress store', () => {
     importProgress(file)
     expect(getProgress().items['4.1.2-01']?.attempts).toBe(1)
     expect(() => importProgress('nope')).toThrow("isn't valid JSON")
-    expect(() => importProgress('{"app":"other"}')).toThrow("isn't a PCEP101 progress export")
-    expect(() => importProgress(JSON.stringify({ app: 'pcep101', progress: { version: 1, items: { x: { attempts: -1 } } } }))).toThrow('damaged')
-    expect(() => importProgress(JSON.stringify({ app: 'pcep101', progress: { version: 4 } }))).toThrow('newer version')
+    expect(() => importProgress('{"app":"other"}')).toThrow("isn't a PCEP Prep progress export")
+    expect(() => importProgress(JSON.stringify({ app: 'pcepprep', progress: { version: 1, items: { x: { attempts: -1 } } } }))).toThrow('damaged')
+    expect(() => importProgress(JSON.stringify({ app: 'pcepprep', progress: { version: 4 } }))).toThrow('newer version')
     expect(getProgress().items['4.1.2-01']?.attempts).toBe(1)
   })
 

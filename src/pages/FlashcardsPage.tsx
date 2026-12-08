@@ -164,7 +164,7 @@ export default function FlashcardsPage() {
           {own.length > 1 && (
             <button
               type="button"
-              onClick={() => download(exportDecks(progress.decks, progress.myCards), 'pcep101-flashcards-all.json')}
+              onClick={() => download(exportDecks(progress.decks, progress.myCards), 'pcepprep-flashcards-all.json')}
               className="rounded border border-slate-300 px-3 py-1.5 text-sm"
             >
               Download all my decks

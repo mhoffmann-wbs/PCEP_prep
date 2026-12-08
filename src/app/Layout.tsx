@@ -77,7 +77,7 @@ export function Layout() {
         <nav ref={navRef} aria-label="Main" className="mx-auto max-w-5xl px-4 py-3 sm:flex sm:items-center sm:gap-x-8 sm:text-sm">
           <div className="flex items-center justify-between">
             <Link to="/" onClick={closeAll} className="text-lg font-bold tracking-tight">
-              PCEP<span className="text-accent">101</span>
+              PCEP <span className="text-accent">Prep</span>
             </Link>
             {/* Phones get a menu button instead of rows of links. */}
             <button

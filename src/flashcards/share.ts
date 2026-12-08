@@ -3,7 +3,9 @@
 import { z } from 'zod'
 import { type CardDraft, type UserCard, type UserDeck, addCards, createDeck, getProgress } from '../progress/store'
 
-const FILE_APP = 'pcep101'
+const FILE_APP = 'pcepprep'
+/** Files made while the app was called PCEP101. */
+const LEGACY_FILE_APP = 'pcep101'
 const FILE_KIND = 'flashcards'
 const FILE_FORMAT = 1
 
@@ -13,7 +15,7 @@ export const LIMITS = { name: 80, front: 1000, back: 2000, code: 4000, cards: 20
 const text = (max: number) => z.string().trim().min(1).max(max)
 
 const fileSchema = z.object({
-  app: z.literal(FILE_APP),
+  app: z.enum([FILE_APP, LEGACY_FILE_APP]),
   kind: z.literal(FILE_KIND),
   format: z.literal(FILE_FORMAT),
   decks: z
@@ -49,13 +51,13 @@ export function exportDecks(decks: UserDeck[], cards: UserCard[], at: Date = new
   return JSON.stringify(doc, null, 2)
 }
 
-/** A file name for a download, e.g. pcep101-flashcards-loops.json. */
+/** A file name for a download, e.g. pcepprep-flashcards-loops.json. */
 export function deckFileName(name: string): string {
   const slug = name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
-  return `pcep101-flashcards-${slug || 'deck'}.json`
+  return `pcepprep-flashcards-${slug || 'deck'}.json`
 }
 
 /** Reads a deck file. Throws an Error with a message for the learner if it isn't usable. */
@@ -66,7 +68,7 @@ export function parseDeckFile(json: string): DeckFile {
   } catch {
     throw new Error("This file isn't valid JSON.")
   }
-  if (doc?.app !== FILE_APP || doc.kind !== FILE_KIND) throw new Error("This file isn't a PCEP101 flashcard file.")
+  if ((doc?.app !== FILE_APP && doc?.app !== LEGACY_FILE_APP) || doc.kind !== FILE_KIND) throw new Error("This file isn't a PCEP Prep flashcard file.")
   if (typeof doc.format === 'number' && doc.format > FILE_FORMAT) {
     throw new Error('This file comes from a newer version of the app. Reload the app, then upload it again.')
   }

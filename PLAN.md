@@ -1,6 +1,6 @@
-# Build Plan — PCEP101
+# Build Plan — PCEP Prep
 
-**PCEP101 — Python Certification Made Simple.** An interactive, self-study web app for the **PCEP™ – Certified Entry-Level Python Programmer** exam. The main target is **PCEP-30-03**. A switch adds the older **PCEP-30-02** (§3b).
+**PCEP Prep — Python Certification Made Simple.** An interactive, self-study web app for the **PCEP™ – Certified Entry-Level Python Programmer** exam. The main target is **PCEP-30-03**. A switch adds the older **PCEP-30-02** (§3b).
 The footer and README say: "Not affiliated with or endorsed by the Python Institute. PCEP is a trademark of the Python Institute."
 
 Authoritative sources (where they disagree with this plan, they win):
@@ -16,7 +16,7 @@ Authoritative sources (where they disagree with this plan, they win):
 
 | Topic | Decision |
 |---|---|
-| Name | **PCEP101**, slogan "Python Certification Made Simple". The folder, the repo and the Pages path are all `PCEP101`. |
+| Name | **PCEP Prep** (called PCEP101 until 2026-12-08), slogan "Python Certification Made Simple". The folder, the repo and the Pages path are all `PCEP_prep`. |
 | Exams | 30-03 is the default; 30-02 is selectable through the exam-track switch (§3b). |
 | Audience | Beginners who study on their own on a public site. They may never have programmed before. |
 | Language | English |

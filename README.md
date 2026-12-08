@@ -1,4 +1,4 @@
-# PCEP101 — Python Certification Made Simple
+# PCEP Prep — Python Certification Made Simple
 
 A free, self-study web app for the **PCEP™ – Certified Entry-Level Python Programmer** exam, written for people new to Python. It targets **PCEP-30-03** and can switch to **PCEP-30-02**.
 

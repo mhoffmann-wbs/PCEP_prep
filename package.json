@@ -1,8 +1,8 @@
 {
-  "name": "pcep101",
+  "name": "pcep-prep",
   "private": true,
   "version": "0.0.0",
-  "description": "PCEP101 — Python Certification Made Simple. Self-study web app for the PCEP exam.",
+  "description": "PCEP Prep — Python Certification Made Simple. Self-study web app for the PCEP exam.",
   "type": "module",
   "scripts": {
     "setup:pyodide": "node scripts/setup-pyodide.mjs",

@@ -4,7 +4,9 @@ import { EXAM_IDS, type ExamId } from '../content/blueprint'
 
 // All persisted learner state lives behind this module. Bump VERSION and add a
 // migration in `load()` whenever the shape changes; never read localStorage elsewhere.
-const STORAGE_KEY = 'pcep101:progress'
+const STORAGE_KEY = 'pcepprep:progress'
+// The app was called PCEP101 before; its progress is picked up until the next save moves it over.
+const LEGACY_STORAGE_KEY = 'pcep101:progress'
 const VERSION = 3
 
 export interface ItemStat {
@@ -115,7 +117,7 @@ function empty(): Progress {
 
 function load(): Progress {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY)
     if (!raw) return empty()
     const parsed = JSON.parse(raw) as { version?: number }
     // Version 1 had no exercises and version 2 no flashcards; the defaults from empty() fill them in.
@@ -296,7 +298,9 @@ const ProgressSchema = z.object({
   ),
 })
 
-const EXPORT_APP = 'pcep101'
+const EXPORT_APP = 'pcepprep'
+/** Exports made while the app was called PCEP101. */
+const LEGACY_EXPORT_APP = 'pcep101'
 
 /** The learner's progress as a JSON document they can save and import elsewhere. */
 export function exportProgress(at: Date = new Date()): string {
@@ -314,8 +318,8 @@ export function importProgress(json: string) {
   } catch {
     throw new Error("This file isn't valid JSON.")
   }
-  if (doc?.app !== EXPORT_APP || typeof doc.progress !== 'object' || doc.progress === null) {
-    throw new Error("This file isn't a PCEP101 progress export.")
+  if ((doc?.app !== EXPORT_APP && doc?.app !== LEGACY_EXPORT_APP) || typeof doc.progress !== 'object' || doc.progress === null) {
+    throw new Error("This file isn't a PCEP Prep progress export.")
   }
   const { version } = doc.progress
   if (typeof version === 'number' && version > VERSION) {
