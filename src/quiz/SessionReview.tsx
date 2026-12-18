@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Inline } from '../components/Inline'
+import { Inline, stemSummary } from '../components/Inline'
 import type { Item } from '../content/schema'
 import { ItemView } from './ItemView'
 import { type Response, grade } from './grade'
@@ -25,7 +25,7 @@ export function SessionReview({ items, answers }: { items: readonly Item[]; answ
                 <summary className="flex cursor-pointer gap-2">
                   <span aria-label={correct ? 'correct' : 'missed'}>{correct ? '✓' : '✗'}</span>
                   <span className="line-clamp-2">
-                    <Inline text={item.stem} />
+                    <Inline text={stemSummary(item.stem)} />
                   </span>
                 </summary>
                 <div className="mt-4 space-y-3">

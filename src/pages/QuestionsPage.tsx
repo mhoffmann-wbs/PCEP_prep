@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ExamSettings } from '../components/ExamSettings'
-import { Inline } from '../components/Inline'
+import { Inline, stemSummary } from '../components/Inline'
 import { OBJECTIVE_BY_ID } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
 import type { Item } from '../content/schema'
@@ -142,7 +142,7 @@ function ItemIndex() {
                   <Link to={`/questions/${i.id}${search ? `?${search}` : ''}`} className="flex items-start justify-between gap-3 py-2 text-sm hover:text-brand-dark">
                     <span className="line-clamp-2">
                       <span className="text-slate-500">{KIND_LABELS[i.kind]} · </span>
-                      <Inline text={i.stem} />
+                      <Inline text={stemSummary(i.stem)} />
                     </span>
                     <MasteryBadge mastery={masteryOf(progress.items[i.id])} />
                   </Link>

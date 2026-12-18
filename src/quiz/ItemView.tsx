@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { OBJECTIVE_BY_ID } from '../content/blueprint'
 import { BLANK_RE, INSERT_MARKER, type Item } from '../content/schema'
-import { CodeBlock, Inline } from '../components/Inline'
+import { CodeBlock, Inline, Stem } from '../components/Inline'
 import { type Response, blankCorrect } from './grade'
 import { type ShortcutMap, useShortcuts } from './shortcuts'
 
@@ -30,9 +30,9 @@ export function ItemView({ item, response, onChange, revealed = false, keyboard 
           <span className="ml-2 rounded bg-accent px-1.5 py-0.5 normal-case text-slate-900">30-02 only</span>
         )}
       </p>
-      <p className="whitespace-pre-line text-lg leading-relaxed">
-        <Inline text={item.stem} />
-      </p>
+      <div className="space-y-3 text-lg leading-relaxed">
+        <Stem text={item.stem} />
+      </div>
       {item.kind === 'single' || item.kind === 'multi' ? (
         <>
           {item.code && <CodeBlock code={item.code} />}

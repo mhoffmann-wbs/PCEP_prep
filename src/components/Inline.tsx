@@ -15,6 +15,35 @@ export function Inline({ text }: { text: string }) {
   )
 }
 
+const FENCE = /\n*```\n?([\s\S]*?)\n?```\n*/
+
+/**
+ * Renders a stem: text with `backtick` spans, plus ``` fenced blocks (such as a file's contents)
+ * shown as plain preformatted blocks. Each text part is a paragraph that keeps its line breaks.
+ */
+export function Stem({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(FENCE).map((part, i) =>
+        i % 2 === 1 ? (
+          <pre key={i} className="rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 font-mono text-sm leading-relaxed">
+            {part}
+          </pre>
+        ) : part ? (
+          <p key={i} className="whitespace-pre-line">
+            <Inline text={part} />
+          </p>
+        ) : null,
+      )}
+    </>
+  )
+}
+
+/** A stem on one line for lists: each fenced block becomes " … ". */
+export function stemSummary(text: string): string {
+  return text.split(FENCE).map((part, i) => (i % 2 === 1 ? ' … ' : part)).join('').replace(/\s+/g, ' ').trim()
+}
+
 /** A read-only block of Python. */
 export function CodeBlock({ code, children }: { code?: string; children?: React.ReactNode }) {
   return (
